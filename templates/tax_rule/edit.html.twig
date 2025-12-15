@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Редактировать налоговое правило{% endblock %}
+
+{% block body %}
+<h1 class="h4 mb-3">Редактирование правила</h1>
+{% include 'tax_rule/_form.html.twig' with {form: form, button_label: 'Сохранить'} %}
+
+<form method="post" action="{{ path('tax_rule_delete', {id: rule.id}) }}" class="mt-3" onsubmit="return confirm('Удалить правило?');">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ rule.id) }}">
+    <button class="btn btn-outline-danger">Удалить</button>
+</form>
+{% endblock %}
+

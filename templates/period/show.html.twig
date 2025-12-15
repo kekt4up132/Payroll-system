@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Период #{{ period.id }}{% endblock %}
+
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h4 mb-0">Период #{{ period.id }}</h1>
+        <div class="text-muted small">{{ period.startDate|date('d.m.Y') }} - {{ period.endDate|date('d.m.Y') }}</div>
+    </div>
+    <div class="btn-group">
+        <a class="btn btn-outline-success" href="{{ path('export_tax_period', {id: period.id}) }}">Экспорт в налоговую</a>
+        <a class="btn btn-outline-secondary" href="{{ path('period_edit', {id: period.id}) }}">Редактировать</a>
+    </div>
+</div>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Статус</dt>
+            <dd class="col-sm-9"><span class="badge text-bg-primary">{{ period.status }}</span></dd>
+            <dt class="col-sm-3">Согласовано</dt>
+            <dd class="col-sm-9">{{ period.approvedAt ? period.approvedAt|date('d.m.Y H:i') : '—' }}</dd>
+            <dt class="col-sm-3">Имплементировано</dt>
+            <dd class="col-sm-9">{{ period.implementedAt ? period.implementedAt|date('d.m.Y H:i') : '—' }}</dd>
+        </dl>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h2 class="h6 mb-3">Переходы</h2>
+        <div class="d-flex flex-wrap gap-2">
+            {% for transition in ['submit_for_approval', 'approve', 'implement'] %}
+                <form method="post" action="{{ path('period_workflow', {id: period.id, transition: transition}) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('transition' ~ period.id ~ transition) }}">
+                    <button class="btn btn-outline-primary btn-sm" type="submit">{{ transition }}</button>
+                </form>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+

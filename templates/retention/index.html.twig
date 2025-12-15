@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Удержания{% endblock %}
+
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h4 mb-0">Удержания</h1>
+        <div class="text-muted small">Все удержания периода</div>
+    </div>
+    <a class="btn btn-primary" href="{{ path('retention_new') }}">Добавить</a>
+</div>
+
+<div class="table-responsive shadow-sm bg-white rounded">
+    <table class="table table-sm align-middle mb-0">
+        <thead>
+        <tr>
+            <th>#</th>
+            <th>Сотрудник</th>
+            <th>Период</th>
+            <th>Тип</th>
+            <th>Сумма</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for retention in retentions %}
+            <tr>
+                <td>{{ retention.id }}</td>
+                <td>{{ retention.employee.fullName }}</td>
+                <td>{{ retention.period.startDate|date('M Y') }}</td>
+                <td>{{ retention.type }}</td>
+                <td>{{ retention.amount|number_format(2, '.', ' ') }}</td>
+                <td class="text-end">
+                    <a class="btn btn-outline-secondary btn-sm" href="{{ path('retention_show', {id: retention.id}) }}">Открыть</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="6" class="text-center text-muted py-4">Нет удержаний</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+

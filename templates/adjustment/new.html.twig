@@ -1,0 +1,9 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Новая корректировка{% endblock %}
+
+{% block body %}
+<h1 class="h4 mb-3">Новая корректировка</h1>
+{% include 'adjustment/_form.html.twig' with {form: form} %}
+{% endblock %}
+

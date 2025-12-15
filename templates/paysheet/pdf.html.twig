@@ -1,0 +1,12 @@
+<h1>Расчётный лист</h1>
+<p>Сотрудник: {{ paysheet.employee.fullName }}</p>
+<p>Период: {{ paysheet.period.startDate|date('d.m.Y') }} - {{ paysheet.period.endDate|date('d.m.Y') }}</p>
+{% if calculation %}
+    <p>Начислено: {{ calculation.grossAmount }}</p>
+    <p>Налоги: {{ calculation.taxAmount }}</p>
+    <p>Удержания: {{ calculation.deductionAmount }}</p>
+    <p>К выплате: {{ calculation.netAmount }}</p>
+{% else %}
+    <p>Нет расчёта для сотрудника.</p>
+{% endif %}
+

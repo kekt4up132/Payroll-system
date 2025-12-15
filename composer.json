@@ -87,6 +87,11 @@
         ],
         "post-update-cmd": [
             "@auto-scripts"
+        ],
+        "lint": [
+            "php bin/console lint:twig templates",
+            "php bin/console lint:yaml config",
+            "php bin/console doctrine:schema:validate --skip-sync"
         ]
     },
     "conflict": {

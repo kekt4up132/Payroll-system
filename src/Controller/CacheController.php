@@ -2,32 +2,20 @@
 
 namespace App\Controller;
 
-use App\Repository\ProductRepository;
-use App\Service\StockCacheService;
+use App\Service\TaxTableCacheService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\Routing\Attribute\Route;
 
 class CacheController extends AbstractController
 {
-    #[Route('/cache/sku', name: 'app_cache_sku', methods: ['GET'])]
-    public function sku(Request $request, StockCacheService $cache, ProductRepository $products): Response
+    #[Route('/cache/tax', name: 'cache_tax', methods: ['POST'])]
+    public function warmTax(TaxTableCacheService $service): RedirectResponse
     {
-        $sku = trim((string)$request->query->get('sku', ''));
+        $service->warmup(true);
+        $this->addFlash('success', 'Кэш налоговых таблиц обновлён');
 
-        $value = null;
-        if ($sku !== '') {
-            $value = $cache->getAvailableBySku($sku);
-        }
-
-        // для удобства выпадающий список
-        $all = $products->findAll();
-
-        return $this->render('cache/sku.html.twig', [
-            'sku' => $sku,
-            'value' => $value,
-            'products' => $all,
-        ]);
+        return $this->redirectToRoute('app_dashboard');
     }
 }
+

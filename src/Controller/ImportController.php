@@ -2,37 +2,49 @@
 
 namespace App\Controller;
 
-use App\Message\ImportStockFromCsvMessage;
+use App\Repository\PaymentPeriodRepository;
+use App\Service\TimesheetImportService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\File\Exception\FileException;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Routing\Attribute\Route;
 
+#[Route('/imports')]
 class ImportController extends AbstractController
 {
-    #[Route('/import/stocks', name: 'app_import_stocks', methods: ['GET','POST'])]
-    public function importStocks(Request $request, MessageBusInterface $bus): Response
-    {
+    #[Route('/timesheets', name: 'import_timesheets', methods: ['GET', 'POST'])]
+    public function timesheets(
+        Request $request,
+        PaymentPeriodRepository $periodRepository,
+        TimesheetImportService $importService
+    ): Response {
         if ($request->isMethod('POST')) {
-            $file = $request->files->get('file');
-            if (!$file) {
-                return new Response('Файл не загружен', 400);
+            $file = $request->files->get('timesheet');
+            $periodId = $request->request->get('period_id');
+            $period = $periodRepository->find($periodId);
+
+            if (!$file || !$period) {
+                $this->addFlash('danger', 'Укажите период и загрузите файл');
+
+                return $this->redirectToRoute('import_timesheets');
             }
 
-            $targetDir = $this->getParameter('kernel.project_dir') . '/var/import';
-            if (!is_dir($targetDir)) {
-                mkdir($targetDir, 0777, true);
+            $uploadPath = sys_get_temp_dir().'/timesheet_'.$file->getClientOriginalName();
+            try {
+                $file->move(dirname($uploadPath), basename($uploadPath));
+                $imported = $importService->import($uploadPath, $period);
+                $this->addFlash('success', sprintf('Импортировано записей: %d', $imported));
+            } catch (FileException|\Throwable $exception) {
+                $this->addFlash('danger', 'Ошибка импорта: '.$exception->getMessage());
             }
 
-            $path = $targetDir . '/' . uniqid('stocks_', true) . '.csv';
-            $file->move($targetDir, basename($path));
-
-            $bus->dispatch(new ImportStockFromCsvMessage($path, null));
-
-            return new Response("Импорт поставлен в очередь: " . basename($path));
+            return $this->redirectToRoute('import_timesheets');
         }
 
-        return $this->render('import/stocks.html.twig');
+        return $this->render('import/timesheet.html.twig', [
+            'periods' => $periodRepository->findBy([], ['startDate' => 'DESC']),
+        ]);
     }
 }
+

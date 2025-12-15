@@ -1,6 +1,7 @@
 monolog:
     channels:
         - deprecation # Deprecations are logged in the dedicated "deprecation" channel when it exists
+        - adjustments
 
 when@dev:
     monolog:
@@ -10,6 +11,11 @@ when@dev:
                 path: "%kernel.logs_dir%/%kernel.environment%.log"
                 level: debug
                 channels: ["!event"]
+            adjustments:
+                type: stream
+                path: "%kernel.logs_dir%/adjustments.log"
+                level: info
+                channels: [adjustments]
             console:
                 type: console
                 process_psr_3_messages: false
@@ -53,3 +59,8 @@ when@prod:
                 channels: [deprecation]
                 path: php://stderr
                 formatter: monolog.formatter.json
+            adjustments:
+                type: stream
+                channels: [adjustments]
+                path: "%kernel.logs_dir%/adjustments.log"
+                level: info

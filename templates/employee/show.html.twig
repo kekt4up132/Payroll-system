@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ employee.fullName }}{% endblock %}
+
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h4 mb-0">{{ employee.fullName }}</h1>
+        <div class="text-muted small">ИИН {{ employee.iin }}</div>
+    </div>
+    <a class="btn btn-outline-secondary" href="{{ path('employee_edit', {id: employee.id}) }}">Редактировать</a>
+ </div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Банковский счёт</dt>
+            <dd class="col-sm-9">{{ employee.bankAccount }}</dd>
+            <dt class="col-sm-3">Тип занятости</dt>
+            <dd class="col-sm-9">{{ employee.employmentType }}</dd>
+            <dt class="col-sm-3">Создан</dt>
+            <dd class="col-sm-9">{{ employee.createdAt|date('d.m.Y H:i') }}</dd>
+        </dl>
+    </div>
+</div>
+{% endblock %}
+

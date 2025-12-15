@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Корректировка #{{ adjustment.id }}{% endblock %}
+
+{% block body %}
+<h1 class="h4 mb-3">Корректировка #{{ adjustment.id }}</h1>
+<div class="card shadow-sm">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Поле</dt>
+            <dd class="col-sm-9">{{ adjustment.field }}</dd>
+            <dt class="col-sm-3">Сотрудник</dt>
+            <dd class="col-sm-9">{{ adjustment.employee ? adjustment.employee.fullName : '—' }}</dd>
+            <dt class="col-sm-3">Период</dt>
+            <dd class="col-sm-9">{{ adjustment.period ? adjustment.period.startDate|date('M Y') : '—' }}</dd>
+            <dt class="col-sm-3">Причина</dt>
+            <dd class="col-sm-9">{{ adjustment.reason }}</dd>
+            <dt class="col-sm-3">Автор</dt>
+            <dd class="col-sm-9">{{ adjustment.createdBy }}</dd>
+            <dt class="col-sm-3">Создано</dt>
+            <dd class="col-sm-9">{{ adjustment.createdAt|date('d.m.Y H:i') }}</dd>
+        </dl>
+    </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Расчёты{% endblock %}
+
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h4 mb-0">Расчёты заработной платы</h1>
+        <div class="text-muted small">Гросс/нетто по сотрудникам</div>
+    </div>
+    <a class="btn btn-primary" href="{{ path('salary_calculation_new') }}">Создать расчёт</a>
+</div>
+
+<div class="table-responsive shadow-sm bg-white rounded">
+    <table class="table table-sm align-middle mb-0">
+        <thead>
+        <tr>
+            <th>#</th>
+            <th>Сотрудник</th>
+            <th>Период</th>
+            <th>Начислено</th>
+            <th>К выплате</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for calculation in calculations %}
+            <tr>
+                <td>{{ calculation.id }}</td>
+                <td>{{ calculation.employee.fullName }}</td>
+                <td>{{ calculation.period.startDate|date('M Y') }}</td>
+                <td>{{ calculation.grossAmount|number_format(2, '.', ' ') }}</td>
+                <td>{{ calculation.netAmount|number_format(2, '.', ' ') }}</td>
+                <td class="text-end">
+                    <a class="btn btn-outline-secondary btn-sm" href="{{ path('salary_calculation_show', {id: calculation.id}) }}">Открыть</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="6" class="text-center text-muted py-4">Нет расчётов</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+

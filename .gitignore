@@ -4,6 +4,7 @@
 /.env.*.local
 /var/
 /vendor/
+/public/payslips/
 .phpunit.result.cache
 /phpunit.xml
 

@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Корректировки{% endblock %}
+
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h4 mb-0">Журнал корректировок</h1>
+        <div class="text-muted small">Каждое ручное вмешательство фиксируется</div>
+    </div>
+    <a class="btn btn-primary" href="{{ path('adjustment_new') }}">Новая запись</a>
+</div>
+
+<div class="list-group shadow-sm">
+    {% for adjustment in adjustments %}
+        <a class="list-group-item list-group-item-action" href="{{ path('adjustment_show', {id: adjustment.id}) }}">
+            <div class="d-flex w-100 justify-content-between">
+                <h5 class="mb-1">{{ adjustment.field }}</h5>
+                <small>{{ adjustment.createdAt|date('d.m.Y H:i') }}</small>
+            </div>
+            <p class="mb-1">{{ adjustment.reason }}</p>
+            <small class="text-muted">{{ adjustment.createdBy }}</small>
+        </a>
+    {% else %}
+        <div class="list-group-item text-muted">Корректировок пока нет</div>
+    {% endfor %}
+</div>
+{% endblock %}
+

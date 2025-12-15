@@ -1,0 +1,9 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Новое удержание{% endblock %}
+
+{% block body %}
+<h1 class="h4 mb-3">Новое удержание</h1>
+{% include 'retention/_form.html.twig' with {form: form, button_label: 'Создать'} %}
+{% endblock %}
+

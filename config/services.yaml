@@ -22,3 +22,18 @@ services:
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
+    App\Service\PayrollWorkflowService:
+        arguments:
+            $paymentPeriodWorkflow: '@workflow.payment_period'
+
+    App\Service\TaxTableCacheService:
+        arguments:
+            $cache: '@cache.app'
+
+    App\Service\AdjustmentLogger:
+        arguments:
+            $logger: '@monolog.logger.adjustments'
+
+    App\Service\PayslipGenerator:
+        arguments:
+            $projectDir: '%kernel.project_dir%'

@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Импорт табелей{% endblock %}
+
+{% block body %}
+<h1 class="h4 mb-3">Импорт табелей</h1>
+<p class="text-muted">CSV формат: <code>iin,hours,rate,type</code></p>
+
+<form method="post" enctype="multipart/form-data" class="card shadow-sm p-3">
+    <div class="mb-3">
+        <label class="form-label">Период</label>
+        <select name="period_id" class="form-select" required>
+            <option value="">Выберите период</option>
+            {% for period in periods %}
+                <option value="{{ period.id }}">{{ period.startDate|date('M Y') }} ({{ period.status }})</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">CSV файл</label>
+        <input class="form-control" type="file" name="timesheet" accept=".csv" required>
+    </div>
+    <button class="btn btn-primary">Импортировать</button>
+</form>
+{% endblock %}
+

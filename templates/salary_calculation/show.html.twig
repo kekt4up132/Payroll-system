@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Расчёт #{{ calculation.id }}{% endblock %}
+
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h4 mb-0">Расчёт #{{ calculation.id }}</h1>
+        <div class="text-muted small">{{ calculation.employee.fullName }} · {{ calculation.period.startDate|date('M Y') }}</div>
+    </div>
+    <div class="btn-group">
+        <form method="post" action="{{ path('salary_calculation_recalculate', {id: calculation.id}) }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('recalculate' ~ calculation.id) }}">
+            <button class="btn btn-outline-primary">Пересчитать</button>
+        </form>
+        <a class="btn btn-outline-secondary" href="{{ path('salary_calculation_edit', {id: calculation.id}) }}">Редактировать</a>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <div class="row mb-3">
+            <div class="col-md-3">
+                <div class="text-muted small">Начислено</div>
+                <div class="h4">{{ calculation.grossAmount|number_format(2, '.', ' ') }}</div>
+            </div>
+            <div class="col-md-3">
+                <div class="text-muted small">Налоги</div>
+                <div class="h4 text-danger">-{{ calculation.taxAmount|number_format(2, '.', ' ') }}</div>
+            </div>
+            <div class="col-md-3">
+                <div class="text-muted small">Удержания</div>
+                <div class="h4 text-danger">-{{ calculation.deductionAmount|number_format(2, '.', ' ') }}</div>
+            </div>
+            <div class="col-md-3">
+                <div class="text-muted small">К выплате</div>
+                <div class="h4 text-success">{{ calculation.netAmount|number_format(2, '.', ' ') }}</div>
+            </div>
+        </div>
+        <div class="text-muted small">Пересчитано: {{ calculation.calculatedAt ? calculation.calculatedAt|date('d.m.Y H:i') : 'ещё нет' }}</div>
+    </div>
+</div>
+{% endblock %}
+

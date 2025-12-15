@@ -1,0 +1,9 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Новый период{% endblock %}
+
+{% block body %}
+<h1 class="h4 mb-3">Создать период</h1>
+{% include 'period/_form.html.twig' with {form: form, button_label: 'Создать'} %}
+{% endblock %}
+

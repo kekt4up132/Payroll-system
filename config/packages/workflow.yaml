@@ -1,0 +1,25 @@
+framework:
+    workflows:
+        payment_period:
+            type: 'state_machine'
+            supports:
+                - App\Entity\PaymentPeriod
+            marking_store:
+                type: 'single_state'
+                property: 'status'
+            initial_marking: 'draft'
+            places:
+                - draft
+                - approval
+                - implemented
+            transitions:
+                submit_for_approval:
+                    from: draft
+                    to: approval
+                approve:
+                    from: approval
+                    to: implemented
+                revert_to_draft:
+                    from: approval
+                    to: draft
+

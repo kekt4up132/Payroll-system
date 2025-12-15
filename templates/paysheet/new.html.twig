@@ -1,0 +1,9 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Новая ведомость{% endblock %}
+
+{% block body %}
+<h1 class="h4 mb-3">Новая ведомость</h1>
+{% include 'paysheet/_form.html.twig' with {form: form, button_label: 'Создать'} %}
+{% endblock %}
+

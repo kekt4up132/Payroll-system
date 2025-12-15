@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ведомость #{{ paysheet.id }}{% endblock %}
+
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h4 mb-0">Ведомость #{{ paysheet.id }}</h1>
+        <div class="text-muted small">{{ paysheet.employee.fullName }} · {{ paysheet.period.startDate|date('M Y') }}</div>
+    </div>
+    <div class="btn-group">
+        <form method="post" action="{{ path('paysheet_regenerate', {id: paysheet.id}) }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('regenerate' ~ paysheet.id) }}">
+            <button class="btn btn-outline-primary">Сгенерировать PDF</button>
+        </form>
+        <a class="btn btn-outline-secondary" href="{{ path('paysheet_edit', {id: paysheet.id}) }}">Редактировать</a>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Статус</dt>
+            <dd class="col-sm-9"><span class="badge text-bg-secondary">{{ paysheet.status }}</span></dd>
+            <dt class="col-sm-3">PDF</dt>
+            <dd class="col-sm-9">
+                {% if paysheet.pdfPath %}
+                    <a href="{{ asset(paysheet.pdfPath) }}" target="_blank">{{ paysheet.pdfPath }}</a>
+                {% else %}
+                    ещё не сгенерирован
+                {% endif %}
+            </dd>
+            <dt class="col-sm-3">Сгенерировано</dt>
+            <dd class="col-sm-9">{{ paysheet.generatedAt ? paysheet.generatedAt|date('d.m.Y H:i') : '—' }}</dd>
+        </dl>
+    </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Сотрудники{% endblock %}
+
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h4 mb-0">Сотрудники</h1>
+        <div class="text-muted small">Полный список сотрудников</div>
+    </div>
+    <a class="btn btn-primary" href="{{ path('employee_new') }}">Добавить</a>
+</div>
+
+<div class="table-responsive shadow-sm bg-white rounded">
+    <table class="table table-hover align-middle mb-0">
+        <thead>
+        <tr>
+            <th>#</th>
+            <th>ФИО</th>
+            <th>ИИН</th>
+            <th>Счёт</th>
+            <th>Тип занятости</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for employee in employees %}
+            <tr>
+                <td>{{ employee.id }}</td>
+                <td>{{ employee.fullName }}</td>
+                <td>{{ employee.iin }}</td>
+                <td>{{ employee.bankAccount }}</td>
+                <td>{{ employee.employmentType }}</td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-outline-secondary" href="{{ path('employee_show', {id: employee.id}) }}">Открыть</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="6" class="text-center text-muted py-4">Нет сотрудников</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+

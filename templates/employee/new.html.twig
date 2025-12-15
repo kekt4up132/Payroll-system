@@ -1,0 +1,9 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Новый сотрудник{% endblock %}
+
+{% block body %}
+<h1 class="h4 mb-3">Новый сотрудник</h1>
+{% include 'employee/_form.html.twig' with {form: form, button_label: 'Создать'} %}
+{% endblock %}
+

@@ -1,0 +1,12 @@
+{{ form_start(form) }}
+    {{ form_row(form.employee) }}
+    {{ form_row(form.period) }}
+    {{ form_row(form.field) }}
+    {{ form_row(form.reason) }}
+    {{ form_row(form.createdBy) }}
+    <div class="mt-3">
+        <button class="btn btn-primary">{{ button_label|default('Зафиксировать') }}</button>
+        <a class="btn btn-outline-secondary" href="{{ path('adjustment_index') }}">Отмена</a>
+    </div>
+{{ form_end(form) }}
+

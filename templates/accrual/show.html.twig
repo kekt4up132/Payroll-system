@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Начисление #{{ accrual.id }}{% endblock %}
+
+{% block body %}
+<h1 class="h4 mb-3">Начисление #{{ accrual.id }}</h1>
+<div class="card shadow-sm">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Сотрудник</dt>
+            <dd class="col-sm-9">{{ accrual.employee.fullName }}</dd>
+            <dt class="col-sm-3">Период</dt>
+            <dd class="col-sm-9">{{ accrual.period.startDate|date('M Y') }}</dd>
+            <dt class="col-sm-3">Тип</dt>
+            <dd class="col-sm-9">{{ accrual.type }}</dd>
+            <dt class="col-sm-3">Сумма</dt>
+            <dd class="col-sm-9">{{ accrual.amount|number_format(2, '.', ' ') }}</dd>
+        </dl>
+        <a class="btn btn-outline-secondary mt-3" href="{{ path('accrual_edit', {id: accrual.id}) }}">Редактировать</a>
+    </div>
+</div>
+{% endblock %}
+

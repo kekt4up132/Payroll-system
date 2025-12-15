@@ -1,0 +1,9 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Новое налоговое правило{% endblock %}
+
+{% block body %}
+<h1 class="h4 mb-3">Новое налоговое правило</h1>
+{% include 'tax_rule/_form.html.twig' with {form: form, button_label: 'Создать'} %}
+{% endblock %}
+

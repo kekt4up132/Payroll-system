@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Налоговые правила{% endblock %}
+
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h4 mb-0">Налоговые правила</h1>
+        <div class="text-muted small">Таблицы прогрессивного подоходного налога</div>
+    </div>
+    <a class="btn btn-primary" href="{{ path('tax_rule_new') }}">Добавить</a>
+</div>
+
+<div class="table-responsive shadow-sm bg-white rounded">
+    <table class="table table-sm mb-0">
+        <thead>
+        <tr>
+            <th>#</th>
+            <th>Название</th>
+            <th>Действует с</th>
+            <th>Действует до</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for rule in rules %}
+            <tr>
+                <td>{{ rule.id }}</td>
+                <td>{{ rule.name }}</td>
+                <td>{{ rule.effectiveFrom|date('d.m.Y') }}</td>
+                <td>{{ rule.effectiveTo ? rule.effectiveTo|date('d.m.Y') : '—' }}</td>
+                <td class="text-end">
+                    <a class="btn btn-outline-secondary btn-sm" href="{{ path('tax_rule_show', {id: rule.id}) }}">Открыть</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5" class="text-center text-muted py-4">Нет правил</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+
