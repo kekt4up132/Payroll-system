@@ -22,9 +22,6 @@ class TaxRule
     #[ORM\Column(type: 'date_immutable', nullable: true)]
     private ?\DateTimeImmutable $effectiveTo = null;
 
-    /**
-     * Progressive brackets, array of {threshold, rate}.
-     */
     #[ORM\Column(type: 'json')]
     private array $brackets = [];
 

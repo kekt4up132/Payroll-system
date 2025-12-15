@@ -52,11 +52,6 @@ class PayrollCalculationService
         ]);
     }
 
-    /**
-     * Generates or updates salary calculations for all employees in the period.
-     *
-     * @return array<int, SalaryCalculation>
-     */
     public function runForPeriod(PaymentPeriod $period, iterable $employees): array
     {
         $results = [];

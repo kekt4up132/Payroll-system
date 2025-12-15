@@ -6,9 +6,6 @@ use App\Entity\Adjustment;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
-/**
- * @extends ServiceEntityRepository<Adjustment>
- */
 class AdjustmentRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)
@@ -16,9 +13,6 @@ class AdjustmentRepository extends ServiceEntityRepository
         parent::__construct($registry, Adjustment::class);
     }
 
-    /**
-     * @return Adjustment[]
-     */
     public function findRecent(int $limit = 20): array
     {
         return $this->createQueryBuilder('adj')

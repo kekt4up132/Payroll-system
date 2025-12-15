@@ -37,7 +37,6 @@ class TaxRuleType extends AbstractType
                 'by_reference' => false,
             ]);
 
-        // Transform incoming POST data for brackets when user pastes JSON
         $builder->addEventListener(FormEvents::PRE_SUBMIT, function (FormEvent $event) {
             $data = $event->getData();
             if (isset($data['brackets']) && is_string($data['brackets'])) {

@@ -6,9 +6,6 @@ use App\Entity\PaymentPeriod;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
-/**
- * @extends ServiceEntityRepository<PaymentPeriod>
- */
 class PaymentPeriodRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)
@@ -16,9 +13,6 @@ class PaymentPeriodRepository extends ServiceEntityRepository
         parent::__construct($registry, PaymentPeriod::class);
     }
 
-    /**
-     * @return PaymentPeriod[]
-     */
     public function findPeriodsNeedingAttention(): array
     {
         return $this->createQueryBuilder('period')

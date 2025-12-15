@@ -18,9 +18,6 @@ class TaxTableCacheService
     ) {
     }
 
-    /**
-     * Warm cache with all tax rules.
-     */
     public function warmup(bool $force = false): void
     {
         if ($force) {
@@ -30,9 +27,6 @@ class TaxTableCacheService
         $this->cache->get(self::CACHE_KEY, fn (ItemInterface $item) => $this->loadRules($item));
     }
 
-    /**
-     * Calculates progressive tax for the specified income.
-     */
     public function calculateTax(string $amount, \DateTimeImmutable $date): string
     {
         $income = (float) $amount;
@@ -68,12 +62,8 @@ class TaxTableCacheService
         return number_format($tax, 2, '.', '');
     }
 
-    /**
-     * @return array<int, array{threshold: float, rate: float}>
-     */
     public function getBracketsForDate(\DateTimeImmutable $date): array
     {
-        /** @var array<int, array<string, mixed>> $rules */
         $rules = $this->cache->get(self::CACHE_KEY, fn (ItemInterface $item) => $this->loadRules($item));
 
         foreach ($rules as $rule) {

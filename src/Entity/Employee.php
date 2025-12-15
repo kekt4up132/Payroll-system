@@ -34,23 +34,18 @@ class Employee
     #[ORM\Column]
     private \DateTimeImmutable $updatedAt;
 
-    /** @var Collection<int, Accrual> */
     #[ORM\OneToMany(mappedBy: 'employee', targetEntity: Accrual::class, cascade: ['persist', 'remove'])]
     private Collection $accruals;
 
-    /** @var Collection<int, Retention> */
     #[ORM\OneToMany(mappedBy: 'employee', targetEntity: Retention::class, cascade: ['persist', 'remove'])]
     private Collection $retentions;
 
-    /** @var Collection<int, SalaryCalculation> */
     #[ORM\OneToMany(mappedBy: 'employee', targetEntity: SalaryCalculation::class, cascade: ['persist', 'remove'])]
     private Collection $salaryCalculations;
 
-    /** @var Collection<int, PaySheet> */
     #[ORM\OneToMany(mappedBy: 'employee', targetEntity: PaySheet::class, cascade: ['persist', 'remove'])]
     private Collection $paySheets;
 
-    /** @var Collection<int, Adjustment> */
     #[ORM\OneToMany(mappedBy: 'employee', targetEntity: Adjustment::class, cascade: ['persist', 'remove'])]
     private Collection $adjustments;
 
@@ -134,41 +129,26 @@ class Employee
         return $this->updatedAt;
     }
 
-    /**
-     * @return Collection<int, Accrual>
-     */
     public function getAccruals(): Collection
     {
         return $this->accruals;
     }
 
-    /**
-     * @return Collection<int, Retention>
-     */
     public function getRetentions(): Collection
     {
         return $this->retentions;
     }
 
-    /**
-     * @return Collection<int, SalaryCalculation>
-     */
     public function getSalaryCalculations(): Collection
     {
         return $this->salaryCalculations;
     }
 
-    /**
-     * @return Collection<int, PaySheet>
-     */
     public function getPaySheets(): Collection
     {
         return $this->paySheets;
     }
 
-    /**
-     * @return Collection<int, Adjustment>
-     */
     public function getAdjustments(): Collection
     {
         return $this->adjustments;

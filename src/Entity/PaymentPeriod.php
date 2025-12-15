@@ -37,23 +37,18 @@ class PaymentPeriod
     #[ORM\Column(type: 'text', nullable: true)]
     private ?string $notes = null;
 
-    /** @var Collection<int, Accrual> */
     #[ORM\OneToMany(mappedBy: 'period', targetEntity: Accrual::class, cascade: ['remove'])]
     private Collection $accruals;
 
-    /** @var Collection<int, Retention> */
     #[ORM\OneToMany(mappedBy: 'period', targetEntity: Retention::class, cascade: ['remove'])]
     private Collection $retentions;
 
-    /** @var Collection<int, SalaryCalculation> */
     #[ORM\OneToMany(mappedBy: 'period', targetEntity: SalaryCalculation::class, cascade: ['remove'])]
     private Collection $salaryCalculations;
 
-    /** @var Collection<int, PaySheet> */
     #[ORM\OneToMany(mappedBy: 'period', targetEntity: PaySheet::class, cascade: ['remove'])]
     private Collection $paySheets;
 
-    /** @var Collection<int, Adjustment> */
     #[ORM\OneToMany(mappedBy: 'period', targetEntity: Adjustment::class, cascade: ['remove'])]
     private Collection $adjustments;
 
@@ -145,41 +140,26 @@ class PaymentPeriod
         return $this;
     }
 
-    /**
-     * @return Collection<int, Accrual>
-     */
     public function getAccruals(): Collection
     {
         return $this->accruals;
     }
 
-    /**
-     * @return Collection<int, Retention>
-     */
     public function getRetentions(): Collection
     {
         return $this->retentions;
     }
 
-    /**
-     * @return Collection<int, SalaryCalculation>
-     */
     public function getSalaryCalculations(): Collection
     {
         return $this->salaryCalculations;
     }
 
-    /**
-     * @return Collection<int, PaySheet>
-     */
     public function getPaySheets(): Collection
     {
         return $this->paySheets;
     }
 
-    /**
-     * @return Collection<int, Adjustment>
-     */
     public function getAdjustments(): Collection
     {
         return $this->adjustments;

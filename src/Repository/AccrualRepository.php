@@ -8,9 +8,6 @@ use App\Entity\PaymentPeriod;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
-/**
- * @extends ServiceEntityRepository<Accrual>
- */
 class AccrualRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)
@@ -18,9 +15,6 @@ class AccrualRepository extends ServiceEntityRepository
         parent::__construct($registry, Accrual::class);
     }
 
-    /**
-     * @return Accrual[]
-     */
     public function findByEmployeeAndPeriod(Employee $employee, PaymentPeriod $period): array
     {
         return $this->createQueryBuilder('a')

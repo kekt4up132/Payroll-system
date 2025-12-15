@@ -16,9 +16,6 @@ class TimesheetImportService
     ) {
     }
 
-    /**
-     * Import CSV file with columns: iin,hours,rate,type.
-     */
     public function import(string $path, PaymentPeriod $period): int
     {
         if (!is_file($path)) {
